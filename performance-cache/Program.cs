@@ -14,10 +14,20 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddScoped<IVehicleRepository, VehicleRepository>(provider =>
 {
     var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
-                           ?? "Server=localhost;Database=fiap;User=root;Password=123;Port=3306;";
+                           ?? "Server=localhost;Database=desafioCP1;User=root;Password=123;Port=3306;";
     
     return new VehicleRepository(connectionString);
 });
+
+builder.Services.AddScoped<ICepRepository>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+                           ?? "Server=localhost;Database=desafioCP1;User=root;Password=123;Port=3306;";
+    return new CepRepository(connectionString);
+});
+
+builder.Services.AddScoped<ICepService, CepService>();
+
 
 // Registrar o CacheService
 builder.Services.AddSingleton<ICacheService, CacheService>();
